@@ -1,9 +1,23 @@
 #ifndef SETUP_H
 #define SETUP_H
-
-#define PLAYER_SPEED 5
-#define TRESHOLD_DEVICE 0.2 // voor de device zelf movement berekenen
+#include "esp_random.h" //https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32/api-reference/system/random.html#_CPPv410esp_randomv
 // Display height: 240, Display width: 135
+#define SCREEN_WIDTH 135
+#define SCREEN_HEIGHT 240
+
+//player
+#define PLAYER_SPEED 10
+#define PLAYER_SPAWN_X 60
+#define PLAYER_SPAWN_Y 200
+
+//enemy
+#define ENEMY_SPAWN_MIN_Y 5
+#define ENEMY_SPAWN_MAX_Y 80
+#define MAX_ENEMIES 10 // maximum aantal vijanden op het scherm
+
+// voor de device zelf movement berekenen
+#define TRESHOLD_DEVICE 0.2 
+
 
 
 #endif

@@ -6,8 +6,10 @@
 #include "player.h"
 #include "global.h"
 #include "movement.h"
+#include "enemy.h"
 
 Player player;
+Enemy enemies[MAX_ENEMIES]; // globale variabelen starten altijd op 0.
 unsigned long vorigePrint = 0;
 
 void setup()
@@ -23,10 +25,10 @@ void setup()
   M5.Lcd.fillScreen(WHITE); // witte bg en vijanden+speler kleur bepaalt bij initialisatie.
 
   // initialise the player
-  Design player_design = {20, 10, BLACK}; // width, height, color
+  Design player_design = {10, 10, BLACK}; // width, height, color
   // Display height: 240, Display width: 135 gekregen dankzij M5.Lcd.height() en width
-  initPlayer(&player, 0, 3, 60, 200, player_design); // score, lives, x, y, design
-  drawPlayer(&player);
+  initPlayer(&player, 0, 3, PLAYER_SPAWN_X, PLAYER_SPAWN_Y, player_design); // score, lives
+  spawnEnemy(enemies, 0); // initialise the enemies
 }
 
 void loop()
