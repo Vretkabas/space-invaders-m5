@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include "EEPROM.h"
 #include "player.h"
-#include "setup.h"
+#include "global.h"
 #include "movement.h"
 
 Player player;

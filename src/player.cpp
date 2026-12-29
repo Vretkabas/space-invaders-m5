@@ -1,7 +1,8 @@
 #include <M5Unified.h>
 #include "player.h"
 #include "movement.h"
-#include "setup.h" // voor PLAYER_SPEED
+#include "global.h" // voor PLAYER_SPEED
+#include "design.h"
 
 void initPlayer(Player* player, int score, int lives, int x, int y, Design design) {
     player->score = score;
@@ -23,7 +24,7 @@ void movePlayer(Player* player, float acc_x, float acc_y) {
     move(&player->y, tiltToMovement(acc_y, PLAYER_SPEED), M5.Lcd.height(), player->design.height); 
 
     if (old_x != player->x || old_y != player->y) {
-        M5.Lcd.fillRect(old_x, old_y, player->design.width, player->design.height, WHITE); // oude pos weg ==> speler nieuwe pos
-        drawPlayer(player); // teken de speler op de nieuwe positie
+        eraseShape(old_x, old_y, player->design); // oude pos weg ==> speler nieuwe pos
+        drawShape(player->x, player->y, player->design); // teken de speler op de nieuwe positie
     }
 }

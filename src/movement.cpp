@@ -1,6 +1,6 @@
 #include <M5Unified.h>
 #include "movement.h"
-#include "setup.h" // voor PLAYER_SPEED EN TRESHOLD
+#include "global.h" // voor PLAYER_SPEED EN TRESHOLD
 
 int tiltToMovement(float acc, int speed) {
     if (acc > TRESHOLD_DEVICE) return speed;

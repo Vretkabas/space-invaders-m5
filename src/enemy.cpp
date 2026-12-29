@@ -2,9 +2,11 @@
 #include "design.h"
 #include <M5Unified.h> // voor kleuren
 
+#define MAX_ENEMIES 10 // maximum aantal vijanden op het scherm
+
 Design player_design = {20, 10, BLACK};
 
-const EnemyType enemy_types[] = {
+const EnemyType enemy_types[MAX_ENEMIES] = {
     {4, 3, 10, {10, 10, ORANGE}},   // ENEMY_NORMAL   (snelheid, health, score_value, design (width, height, color))
     {7, 1, 20, {10, 10, MAGENTA}}, // ENEMY_FAST
     {3, 5, 30, {15, 15, MAROON}},  // ENEMY_TANK
