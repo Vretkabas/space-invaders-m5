@@ -1,7 +1,9 @@
 #include "enemy.h"
 #include "design.h"
+#include "player.h"
 #include <M5Unified.h>
 #include "global.h"
+#include "movement.h"
 
 Design player_design = {20, 10, BLACK};
 
@@ -12,7 +14,17 @@ const EnemyType enemy_types[] = {
     {2, 5, 50, {35, 35, NAVY}}     // ENEMY_BOSS
 }; // https://github.com/m5stack/m5-docs/blob/master/docs/en/api/lcd.md voor kleuren
 
-// een enemy initialiseren
+int random(int min, int max)
+{
+    return esp_random() % (max - min + 1) + min; // random waarde tussen min en max
+}
+
+//-------------------------
+// SPAWN ENEMY/ INIT
+//-------------------------
+
+// SpawnEnemy --> isfree? --> initEnemy
+// een enemy initialiseren.
 void initEnemy(Enemy enemies[MAX_ENEMIES], int index, int x, int y, EnemyKind enemyKind)
 {
     // check of nog plaats in array
@@ -35,7 +47,7 @@ bool spawnEnemy(Enemy enemies[MAX_ENEMIES], int index)
     Design design = enemy_types[enemyKind].design;
 
     int i = 0;
-    //we proberen 20 keer 
+    // we proberen 20 keer nieuwe locatie te verkrijgen dat free is.
     while (i < 20)
     {
         int x = SCREEN_WIDTH - design.width;
@@ -51,18 +63,14 @@ bool spawnEnemy(Enemy enemies[MAX_ENEMIES], int index)
     return false;
 }
 
-int random(int min, int max)
-{
-    return esp_random() % (max - min + 1) + min; // random waarde tussen min en max
-}
-
 bool isFree(Enemy enemies[MAX_ENEMIES], int x, int y, int width, int height)
 {
     for (int i = 0; i < MAX_ENEMIES; i++)
     {
         if (enemies[i].health <= 0)
+        {
             continue; // enemy is dood of op die index is er nog geen enemy geinit.
-
+        }
         // Dingen die we moeten checken:
         // kijk of x of y voorkomt in de enemy[i] zijn positie. We moeten rekening houden met de design.
         // makkelijker is om te zien of de enemy niet overlappen
@@ -82,4 +90,38 @@ bool isFree(Enemy enemies[MAX_ENEMIES], int x, int y, int width, int height)
     }
 
     return true; // er is plaats! ==> return true
+}
+
+//-------------------------
+// Beweeg vijanden.. ook checken of ze rand raken..
+//-------------------------
+
+// enemy bewegen enkel naar links dus enkel x
+void moveEnemy(Enemy enemies[MAX_ENEMIES], Player *player)
+{
+    for (int i = 0; i < MAX_ENEMIES; i++)
+    {
+        EnemyType enemyType = enemy_types[enemies[i].enemyType];
+        Design design = enemyType.design;
+        int old_x = enemies[i].x;
+
+        if (enemies[i].health <= 0)
+        {
+            continue; // enemy is dood of op die index is er nog geen enemy geinit.
+        }
+        // beweeg vijand i, als false terugkrijgt ==> vijand is aan einde dus -1 leven..
+        if (move(&enemies[i].x, -enemyType.speed, SCREEN_WIDTH, design.width))
+        {
+            // speler heeft kunnen bewegen. eerst oude enemy erasen en dan op nieuwe pos tekenen.
+            eraseShape(old_x, enemies[i].y, design);
+            drawShape(enemies[i].x, enemies[i].y, design);
+        }
+        else
+        {
+            enemies[i].health = -1;
+            eraseShape(old_x, enemies[i].y, design);
+            // -1 leven speler ook
+            loseLife(player);
+        };
+    }
 }

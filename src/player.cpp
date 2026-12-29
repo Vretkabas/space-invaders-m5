@@ -4,7 +4,7 @@
 #include "global.h" // voor PLAYER_SPEED
 #include "design.h"
 
-void initPlayer(Player* player, int score, int lives, int x, int y, Design design) {
+void spawnPlayer(Player* player, int score, int lives, int x, int y, Design design) {
     player->score = score;
     player->lives = lives;
     player->x = x;
@@ -24,4 +24,9 @@ void movePlayer(Player* player, float acc_x, float acc_y) {
         eraseShape(old_x, old_y, player->design); // oude pos weg ==> speler nieuwe pos
         drawShape(player->x, player->y, player->design); // teken de speler op de nieuwe positie
     }
+}
+
+void loseLife(Player *player) 
+{
+    player->lives = player->lives - 1;
 }

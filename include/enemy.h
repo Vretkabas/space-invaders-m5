@@ -2,10 +2,11 @@
 #define ENEMY_H
 #include "design.h"
 #include "global.h"
+#include "player.h"
 
-//
+//-------------------------
 // #1 Gegevens Enemy
-//
+//-------------------------
 
 typedef struct EnemyType {
     int speed;
@@ -34,14 +35,19 @@ typedef struct Enemy {
 
 void initEnemy(Enemy enemies[MAX_ENEMIES], int index, int x, int y, EnemyKind enemyKind);
 
-//
+//-------------------------
 // #2 spawn functies enemys
-//
+//-------------------------
 // random functie neemt 2 MAX/MIN waarden en returnt een random waarde tussen die 2 waarden.
 int random(int min, int max);
 
 bool isFree(Enemy enemies[MAX_ENEMIES], int x, int y, int width, int height); // check of er al een enemy op die positie is. (x,y,width,height) van de nieuwe enemy.
 
 bool spawnEnemy(Enemy enemies[MAX_ENEMIES], int index);
+
+//-------------------------
+//#3 bewegen enemies
+//-------------------------
+void moveEnemy(Enemy enemies[MAX_ENEMIES], Player *player); // voor - 1 leven speler.
 
 #endif

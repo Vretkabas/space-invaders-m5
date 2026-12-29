@@ -5,6 +5,9 @@
 #define SCREEN_WIDTH 135
 #define SCREEN_HEIGHT 240
 
+//states dat de game kan hebben. Game is eigenlijk 1 switch (main.cpp)
+typedef enum { STATE_PLAYING, STATE_MENU, STATE_GAME_OVER } GameState;
+
 //player
 #define PLAYER_SPEED 10
 #define PLAYER_SPAWN_X 60
@@ -17,7 +20,6 @@
 
 // voor de device zelf movement berekenen
 #define TRESHOLD_DEVICE 0.2 
-
 
 
 #endif
