@@ -45,6 +45,8 @@ bool isFree(Enemy enemies[MAX_ENEMIES], int x, int y, int width, int height); //
 
 bool spawnEnemy(Enemy enemies[MAX_ENEMIES], int index);
 
+int findFreeEnemy(Enemy enemies[MAX_ENEMIES]); // geeft index van een vrije plaats ==> -1 als alles volzet is.
+
 //-------------------------
 //#3 bewegen enemies
 //-------------------------

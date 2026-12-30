@@ -8,6 +8,7 @@
 #include "movement.h"
 #include "enemy.h"
 #include "bullets.h"
+#include "hit.h"
 
 Player player;
 Enemy enemies[MAX_ENEMIES]; // globale variabelen starten altijd op 0.
@@ -18,7 +19,6 @@ unsigned long spawnEnemysTimer = 0;
 unsigned long moveEnemysTimer = 0;
 unsigned long spawnBulletsTimer = 0;
 unsigned long moveBulletsTimer = 0;
-unsigned int indexSpanwEnemy = 1; // we laten er een samen spawnen met speler in setup()
 
 void showGameOver()
 {
@@ -48,7 +48,6 @@ void resetGame()
   Design player_design = {10, 10, BLACK};
   spawnPlayer(&player, 0, 3, PLAYER_SPAWN_X, PLAYER_SPAWN_Y, player_design);
   spawnEnemy(enemies, 0);
-  indexSpanwEnemy = 1;
 
   mainLoopTimer = millis();
   spawnEnemysTimer = millis();
@@ -99,8 +98,7 @@ void loop()
     // spawn
     if (millis() - spawnEnemysTimer >= 5000) // 5sec
     {
-      spawnEnemy(enemies, indexSpanwEnemy);
-      indexSpanwEnemy++;
+      spawnEnemy(enemies, findFreeEnemy(enemies));
       spawnEnemysTimer = millis();
     }
     // beweeg
@@ -138,6 +136,10 @@ void loop()
       }
       spawnBulletsTimer = millis();
     }
+
+    // 2 checks van de hits zowel bullets als collisions
+    checkEnemyHit(enemies, &player);
+    checkBulletHit(bullets, enemies, &player);
 
     if (player.lives <= 0)
     {

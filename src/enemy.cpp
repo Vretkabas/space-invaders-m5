@@ -92,6 +92,19 @@ bool isFree(Enemy enemies[MAX_ENEMIES], int x, int y, int width, int height)
     return true; // er is plaats! ==> return true
 }
 
+// health 0 ==> plaats nog nooit gebruikt, -1 ==> enemy is dood duss plaats niet opnieuw gebruiken
+int findFreeEnemy(Enemy enemies[MAX_ENEMIES])
+{
+    for (int i = 0; i < MAX_ENEMIES; i++)
+    {
+        if (enemies[i].health == 0)
+        {
+            return i;
+        }
+    }
+    return -1; // alle enemies zijn al gespawnd
+}
+
 //-------------------------
 // Beweeg vijanden.. ook checken of ze rand raken..
 //-------------------------
