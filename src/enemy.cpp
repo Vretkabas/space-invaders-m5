@@ -105,6 +105,19 @@ int findFreeEnemy(Enemy enemies[MAX_ENEMIES])
     return -1; // alle enemies zijn al gespawnd
 }
 
+bool allEnemiesDead(Enemy enemies[MAX_ENEMIES]) {
+    for (int i = 0; i < MAX_ENEMIES; i++)
+    {
+        if (enemies[i].health > 0)
+        {
+            return false; // enemy leeft nog dus niet allemaal dood
+        }
+    }
+    // geen enkele enemy gevonden dat leven is
+    return true;
+}
+
+
 //-------------------------
 // Beweeg vijanden.. ook checken of ze rand raken..
 //-------------------------

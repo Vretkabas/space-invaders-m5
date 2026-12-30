@@ -20,6 +20,8 @@ unsigned long moveEnemysTimer = 0;
 unsigned long spawnBulletsTimer = 0;
 unsigned long moveBulletsTimer = 0;
 
+bool bossSpawned = false;
+
 void showGameOver()
 {
   M5.Lcd.fillScreen(WHITE);
@@ -34,6 +36,8 @@ void showGameOver()
 void resetGame()
 {
   M5.Lcd.fillScreen(WHITE);
+
+  bossSpawned = false;
 
   for (int i = 0; i < MAX_ENEMIES; i++)
   {
@@ -75,6 +79,9 @@ void loop()
   switch (state)
   {
   case STATE_PLAYING:
+    //-----------------------
+    // player handling
+    //-----------------------
     if (M5.BtnA.wasPressed())
     {
       int index = findFreeBullet(bullets);
@@ -94,11 +101,33 @@ void loop()
       movePlayer(&player, acc_x, acc_y); // beweeg de speler op basis van accelerometer data
     }
 
+    //-----------------------
     // enemy handling
+    //-----------------------
     // spawn
     if (millis() - spawnEnemysTimer >= 5000) // 5sec
     {
-      spawnEnemy(enemies, findFreeEnemy(enemies));
+      int index = findFreeEnemy(enemies);
+      if (index != -1)
+      {
+        spawnEnemy(enemies, index);
+      }
+      else if (!bossSpawned && allEnemiesDead(enemies)) // alles gespawnd en dood ==> boss
+      {
+        Design bossDesign = enemy_types[ENEMY_BOSS].design;
+        initEnemy(enemies, 0, SCREEN_WIDTH - bossDesign.width, ENEMY_SPAWN_MIN_Y, ENEMY_BOSS);
+        bossSpawned = true;
+      }
+      // boss is dood spawn trug opnieuw alle enemies
+      else if (bossSpawned && allEnemiesDead(enemies))
+      {
+        for (int i = 0; i < MAX_ENEMIES; i++)
+        {
+          enemies[i].health = 0; // alle plaatsen terug vrij
+        }
+        bossSpawned = false;
+        spawnEnemy(enemies, 0); // eerste enemy van de nieuwe ronde
+      }
       spawnEnemysTimer = millis();
     }
     // beweeg
@@ -108,7 +137,9 @@ void loop()
       moveEnemysTimer = millis();
     }
 
+    //-----------------------
     // bullet handling
+    //-----------------------
     // beweeg
     if (millis() - moveBulletsTimer >= BULLET_MOVE_RATE)
     {

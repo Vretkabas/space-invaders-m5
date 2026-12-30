@@ -47,6 +47,8 @@ bool spawnEnemy(Enemy enemies[MAX_ENEMIES], int index);
 
 int findFreeEnemy(Enemy enemies[MAX_ENEMIES]); // geeft index van een vrije plaats ==> -1 als alles volzet is.
 
+bool allEnemiesDead(Enemy enemies[MAX_ENEMIES]); // true als er geen enkele enemy meer leeft ==> spawn boss
+
 //-------------------------
 //#3 bewegen enemies
 //-------------------------
