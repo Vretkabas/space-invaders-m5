@@ -31,7 +31,8 @@ void showGameOver()
   M5.Lcd.printf("Score: %d", player.score);
 }
 
-void resetGame() {
+void resetGame()
+{
   M5.Lcd.fillScreen(WHITE);
 
   for (int i = 0; i < MAX_ENEMIES; i++)
@@ -66,7 +67,7 @@ void setup()
   Serial.begin(115200);
   Serial.flush();
   EEPROM.begin(512);
-  resetGame(); //start game
+  resetGame(); // start game
 }
 
 void loop()
@@ -75,6 +76,15 @@ void loop()
   switch (state)
   {
   case STATE_PLAYING:
+    if (M5.BtnA.wasPressed())
+    {
+      int index = findFreeBullet(bullets);
+      // er is plaats! speler kan schieten..
+      if (index != -1)
+      {
+        spawnBullet(bullets, index, player.x, player.y, player.design, true);
+      }
+    }
     if (millis() - mainLoopTimer >= 500)
     {
 
@@ -129,19 +139,19 @@ void loop()
       spawnBulletsTimer = millis();
     }
 
-    if (player.lives <= 0) {
+    if (player.lives <= 0)
+    {
       showGameOver();
       state = STATE_GAME_OVER;
     }
     break;
 
-
   case STATE_MENU:
     break;
 
-
   case STATE_GAME_OVER:
-    if (M5.BtnA.wasPressed()) {
+    if (M5.BtnA.wasPressed())
+    {
       resetGame();
     }
     break;

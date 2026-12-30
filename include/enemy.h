@@ -17,8 +17,8 @@ typedef struct EnemyType {
 
 // enum ==> makkelijker bijhouden soort enemy
 typedef enum EnemyKind {
-    ENEMY_NORMAL,
     ENEMY_FAST,
+    ENEMY_NORMAL,
     ENEMY_TANK,
     ENEMY_BOSS
 } EnemyKind;
