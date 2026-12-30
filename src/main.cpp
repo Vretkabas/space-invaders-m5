@@ -7,13 +7,17 @@
 #include "global.h"
 #include "movement.h"
 #include "enemy.h"
+#include "bullets.h"
 
 Player player;
 Enemy enemies[MAX_ENEMIES]; // globale variabelen starten altijd op 0.
+Bullets bullets[MAX_BULLETS];
 GameState state = STATE_PLAYING;
 unsigned long mainLoopTimer = 0;
 unsigned long spawnEnemysTimer = 0;
 unsigned long moveEnemysTimer = 0;
+unsigned long spawnBulletsTimer = 0;
+unsigned long moveBulletsTimer = 0;
 unsigned int indexSpanwEnemy = 1; // we laten er een samen spawnen met speler in setup()
 
 void showGameOver()
@@ -35,6 +39,11 @@ void resetGame() {
     enemies[i].health = 0;
   }
 
+  for (int i = 0; i < MAX_BULLETS; i++)
+  {
+    bullets[i].active = false;
+  }
+
   Design player_design = {10, 10, BLACK};
   spawnPlayer(&player, 0, 3, PLAYER_SPAWN_X, PLAYER_SPAWN_Y, player_design);
   spawnEnemy(enemies, 0);
@@ -43,6 +52,8 @@ void resetGame() {
   mainLoopTimer = millis();
   spawnEnemysTimer = millis();
   moveEnemysTimer = millis();
+  spawnBulletsTimer = millis();
+  moveBulletsTimer = millis();
 
   state = STATE_PLAYING;
 }
@@ -87,6 +98,35 @@ void loop()
     {
       moveEnemy(enemies, &player);
       moveEnemysTimer = millis();
+    }
+
+    // bullet handling
+    // beweeg
+    if (millis() - moveBulletsTimer >= BULLET_MOVE_RATE)
+    {
+      moveBullets(bullets);
+      moveBulletsTimer = millis();
+    }
+    // elke levende enemy schiet
+    if (millis() - spawnBulletsTimer >= BULLET_SPAWN_RATE)
+    {
+      for (int i = 0; i < MAX_ENEMIES; i++)
+      {
+        if (enemies[i].health <= 0)
+        {
+          continue; // geen enemy op deze plaats
+        }
+
+        int index = findFreeBullet(bullets);
+        if (index == -1)
+        {
+          break; // geen plaats meer voor een nieuwe bullet
+        }
+
+        Design enemyDesign = enemy_types[enemies[i].enemyType].design;
+        spawnBullet(bullets, index, enemies[i].x, enemies[i].y, enemyDesign, false);
+      }
+      spawnBulletsTimer = millis();
     }
 
     if (player.lives <= 0) {

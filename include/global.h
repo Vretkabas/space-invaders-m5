@@ -18,6 +18,12 @@ typedef enum { STATE_PLAYING, STATE_MENU, STATE_GAME_OVER } GameState;
 #define ENEMY_SPAWN_MAX_Y 80
 #define MAX_ENEMIES 10 // maximum aantal vijanden op het scherm
 
+//bullet
+#define MAX_BULLETS 30
+#define BULLET_SPEED 7
+#define BULLET_SPAWN_RATE 1000
+#define BULLET_MOVE_RATE 50
+
 // voor de device zelf movement berekenen
 #define TRESHOLD_DEVICE 0.2 
 
